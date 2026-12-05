@@ -89,7 +89,22 @@
             margin-bottom: 4px;
         }
 
-        .social-links { margin-top: 24px; }
+        .profile-links, .social-links {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .profile-links { margin-top: 24px; flex-wrap: wrap; }
+        .profile-links .btn-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            min-height: 44px;
+            padding: 0 16px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
         .social-links a {
             display: inline-flex;
             justify-content: center;
@@ -99,7 +114,6 @@
             border-radius: 50%;
             background: white;
             font-size: 1.25rem;
-            margin: 0 8px;
             color: var(--text-muted);
             border: 1px solid var(--border-light);
             transition: all 0.3s ease;
@@ -489,6 +503,10 @@
             .contact-grid { grid-template-columns: 1fr; gap: 40px; }
             .tab-content { padding: 25px; }
         }
+        @media (max-width: 420px) {
+            nav a { padding-inline: 8px; }
+            nav a::after { left: 8px; right: 8px; }
+        }
     </style>
 </head>
 <body>
@@ -501,11 +519,13 @@
                 <p>Assistant Professor of Finance</p>
                 <p>National Chung Cheng University, Taiwan</p>
             </div>
-            <div class="social-links">
-                <a href="mailto:zweyeh@ccu.edu.tw" title="Email"><i class="fas fa-envelope"></i></a>
-                <a href="https://scholar.google.com/citations?user=Gp7MfYwAAAAJ&hl=en&oi=ao" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
-                <a href="http://www.github.com/utperic" title="Github"><i class="fab fa-github"></i></a>
-                <a href="ZWY_resume_2026-12-05.pdf?v=4" title="Download CV"><i class="fas fa-file-pdf"></i></a>
+            <div class="profile-links">
+                <a href="ZWY_resume_2026-12-05.pdf?v=4" class="btn-download"><i class="fas fa-file-pdf" aria-hidden="true"></i> Download CV</a>
+                <div class="social-links">
+                    <a href="mailto:zweyeh@ccu.edu.tw" title="Email"><i class="fas fa-envelope"></i></a>
+                    <a href="https://scholar.google.com/citations?user=Gp7MfYwAAAAJ&hl=en&oi=ao" title="Google Scholar"><i class="fas fa-graduation-cap"></i></a>
+                    <a href="http://www.github.com/utperic" title="Github"><i class="fab fa-github"></i></a>
+                </div>
             </div>
         </div>
     </header>
@@ -513,6 +533,7 @@
     <nav>
         <ul>
             <li><a href="#about">About</a></li>
+            <li><a href="ZWY_resume_2026-12-05.pdf?v=4">CV</a></li>
             <li><a href="#publications">Publications</a></li>
             <li><a href="#working-papers">Working Papers</a></li>
             <li><a href="#research-grants">Grants</a></li>
@@ -990,7 +1011,7 @@
                 <div class="contact-right" style="background: #f1f5f9; padding: 30px; border-radius: 12px; text-align:center;">
                    <p style="margin-bottom: 20px; font-weight: 500;">Feel free to reach out for research collaborations or to request my full CV.</p>
                    <a href="ZWY_resume_2026-12-05.pdf?v=4" class="btn-download">
-                       <i class="fas fa-download" style="margin-right:8px;"></i> Download Full Resume
+                       <i class="fas fa-download" style="margin-right:8px;" aria-hidden="true"></i> Download CV
                    </a>
                 </div>
             </div>
